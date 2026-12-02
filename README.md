@@ -2,7 +2,9 @@
 
 一份以翻页式交互呈现的个人产品经理作品集，展示产品观、经历、方法论、作品与联系方式。
 
-在线访问：[yaowenhu-pm.github.io/pm-portfolio](https://yaowenhu-pm.github.io/pm-portfolio/)
+在线访问：[胡耀文的产品经理作品集](https://yaowenhu.cn/pm-portfolio/)
+
+作者：[胡耀文（Yaowen Hu）](https://yaowenhu.cn/)，AI 产品经理，电子科技大学行政管理专业在读。
 
 ## 页面内容
 
