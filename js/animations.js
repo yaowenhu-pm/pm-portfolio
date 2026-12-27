@@ -1,15 +1,13 @@
 export async function initAnimations() {
 let motion;
 try {
-  motion = await import('../assets/motion.min.js');
-} catch(e1) {
-  try {
-    motion = await import('https://cdn.jsdelivr.net/npm/motion@11.11.17/+esm');
-  } catch(e2) {
-    console.warn('[motion] both failed, disabling animations');
-    document.querySelectorAll('[data-anim]').forEach(el=>{el.style.opacity='1';el.style.transform='none'});
-    document.querySelectorAll('[data-animate="pipeline"] [data-anim]').forEach(el=>el.style.opacity='1');
-  }
+  motion = await import('https://cdn.jsdelivr.net/npm/motion@11.11.17/+esm');
+} catch {
+  // Keep the whole deck readable when the animation library is unavailable.
+  document.querySelectorAll('[data-anim]').forEach(el => {
+    el.style.opacity = '1';
+    el.style.transform = 'none';
+  });
 }
 
 if(motion){

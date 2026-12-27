@@ -161,9 +161,14 @@
   body.low-power *,body.low-power *::before,body.low-power *::after{animation:none!important;transition:none!important}
   body.low-power.motion-ready [data-anim],body.low-power [data-anim]{opacity:1!important;transform:none!important}
 
-  /* ============ URL 按钮 ============ */
-  .url-btn{display:inline-block;font-family:var(--mono);font-size:max(11px,.85vw);letter-spacing:.1em;padding:.5vh 1vw;border:1.5px solid rgba(255,255,255,.7);white-space:nowrap;opacity:.9;cursor:pointer;transition:background .18s,color .18s;border-radius:2px}
-  .url-btn:hover{background:rgba(255,255,255,1);color:#111}
+  .current-work{color:inherit;text-decoration:underline;text-underline-offset:.3em}
+  .works .frame{padding:3vh 0}
+  .works .h-xl{font-size:clamp(26px,4vw,8vh)}
+  .case-list{list-style:none;display:grid;grid-template-rows:repeat(5,1fr);margin-top:3vh;flex:1}
+  .case-list li{border-top:1px solid rgba(255,255,255,.25);display:grid;align-items:center;grid-template-columns:15% 1fr;gap:2vw}
+  .case-tag{font:500 max(12px,.92vw) var(--mono);opacity:.75}
+  .case-list h3{font:600 clamp(16px,1.35vw,25px)/1.45 var(--sans-zh)}
+  .case-list p{font:400 clamp(13px,1vw,18px)/1.55 var(--sans-zh);opacity:.78;margin-top:.35vh}
 
   /* ============ 响应式 · 平板 ============ */
   @media (max-width:900px){
@@ -204,9 +209,8 @@
     .stat-card .stat-note{font-size:max(11px,3vw)}
     .stat-card .stat-label{font-size:max(9px,2.5vw)}
 
-    /* P03 · 图片：竖排 + 限高 */
-    .p03-images{flex-direction:column!important;gap:1.2vh!important}
-    .p03-images img{max-width:100%!important;max-height:26vh!important}
+    /* 小屏保持两张案例图并排，给底部导航留空间。 */
+    .p03-images{justify-content:center;gap:4vw!important}
 
     /* P04 · 方法论：步骤文字 */
     .pipeline[data-cols="3"]{grid-template-columns:repeat(2,1fr)}
@@ -215,17 +219,45 @@
     .pipeline-section{margin-top:2vh;padding-top:1.5vh}
     .pipeline-label{margin-bottom:1.2vh}
 
-    /* P03 · 隐藏详情段+第二张图，给图片留空间 */
+    /* P03 · 详细说明保留在桌面版 */
     .p03-details{display:none!important}
-    .p03-images img:nth-child(2){display:none!important}
-    .p03-images img{max-height:38vh!important;max-width:75%!important}
 
-    /* P05 · 隐藏 URL 列，第一列宽度自适应，标签不折行 */
-    .demo-row{grid-template-columns:auto 1fr!important;gap:3vw!important}
-    .demo-row>div:first-child{white-space:nowrap}
+    .case-list li{grid-template-columns:72px minmax(0,1fr);gap:2vw}
+    .case-tag{font-size:11px}
+    .case-list h3{font-size:15px}
+    .case-list p{font-size:12px}
+    .community .lead{font-size:14px!important;line-height:1.6;margin-top:1.5vh!important}
+    .community .frame{padding-top:2vh!important;gap:1vh;grid-template-rows:auto 1fr}
+    .community .callout{padding:1.2vh 3vw}
+    .community .callout-src{display:none}
+    .community .p03-images img{max-height:min(36vh,84vw)!important;max-width:46%!important}
+    .slide{padding-bottom:max(72px,9vh)}
+    .slide[data-animate="pipeline"] h2{font-size:9vw}
+    .slide[data-animate="pipeline"] .pipeline{grid-template-columns:1fr}
+    .slide[data-animate="pipeline"] .step{display:grid;grid-template-columns:20px 5.3em 1fr;align-items:center;gap:6px;padding:1.2vh 0}
+    .slide[data-animate="pipeline"] .step-nb{font-size:12px}
+    .slide[data-animate="pipeline"] .step-title{font-size:13px}
+    .slide[data-animate="pipeline"] .step-desc{font-size:12px}
 
   /* P06 · 联系：手机端隐藏二维码，单列 */
   .contact-layout{grid-template-columns:1fr!important;gap:3vh!important}
   .contact-layout>div:last-child{display:none!important}
-    .url-btn{display:none!important}
+  }
+
+  @media (min-width:601px) and (max-width:900px){
+    .community .frame{padding-top:2vh!important;grid-template-rows:auto 1fr}
+    .community .lead{font-size:16px!important;margin-top:1.5vh!important}
+    .community .p03-images img{max-height:34vh!important}
+    .community .callout{padding:1vh 2vw}
+    .community .callout-src{display:none}
+  }
+  @media (max-height:720px) and (max-width:600px){
+    .works .frame{padding:1.4vh 0}
+    .case-list{margin-top:1.2vh}
+    .case-list p{line-height:1.4}
+    .slide[data-animate="pipeline"] .step{padding:.65vh 0}
+  }
+
+  @media (min-width:601px){
+    #hint{right:82px}
   }
